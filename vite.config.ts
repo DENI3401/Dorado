@@ -1,4 +1,4 @@
-import path from "path";
+import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -9,6 +9,7 @@ export default defineConfig({
     allowedHosts: ['.trycloudflare.com'],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    // import.meta.dirname zamiast __dirname: działa w natywnym ładowaniu konfiguracji Vite (ESM).
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
 });
