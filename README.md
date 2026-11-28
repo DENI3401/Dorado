@@ -127,7 +127,7 @@ Projekt jest realizowany w ramach przedmiotu "Programowanie Front-end".
 | F13 | Wskaźnik Safe-to-Spend | Roman | Etap 4 | ✅ Zamknięte |
 | F14 | Eksport i import JSON | Roman | Etap 4 | ✅ Zamknięte |
 | F15 | Seed demo (dane testowe) | Roman | Etap 5 | ✅ Zamknięte |
-| F16 | Testy Vitest i edge cases | Denys | Etap 5 | ⏳ Otwarte |
+| F16 | Testy Vitest i edge cases | Denys | Etap 5 | ✅ Zamknięte |
 | F17 | Responsywność i testy na urządzeniach mobilnych | Illia, Denys | Etap 3 | ✅ Zamknięte |
 
 ### Zasady pracy
@@ -146,3 +146,18 @@ Projekt jest realizowany w ramach przedmiotu "Programowanie Front-end".
 3. **Etap 3: Logika cyklu budżetowego, subskrypcji i alertu niskiego salda** (Obsługa rollover, jednorazowy alert o niskim stanie konta oraz natychmiastowe powiadomienie przy zmianie progu).
 4. **Etap 4: Wizualizacja, analityka i kastomizacja** (Recharts, Safe-to-Spend, własne kategorie).
 5. **Etap 5: Testy jednostkowe, edge-cases i wdrożenie** (Testy Vitest dla logiki powiadomień i cykli, deploy na Vercel).
+
+---
+
+## 9. Uruchomienie, testy i wdrożenie
+
+| Polecenie | Co robi |
+| --- | --- |
+| `npm install` | Instaluje zależności (także do testów: Vitest, Testing Library, jsdom). |
+| `npm run dev` | Serwer deweloperski Vite. |
+| `npm test` | Wszystkie testy Vitest: logika w Node, komponenty i hooki w jsdom (pliki `*.test.tsx`). |
+| `npm run lint` | oxlint — bez ostrzeżeń. |
+| `npm run build` | Sprawdzenie typów (`tsc -b`) i build produkcyjny; strony ładowane na żądanie (`React.lazy`). |
+
+- **Przypadki brzegowe z punktu 4.3** mają testy: zmiana dnia cyklu w trakcie miesiąca (`budget-cycle`, `BudgetSettingsForm.test.tsx`), płatności 29–31. dnia (`subscriptions/schedule`, `planSubscriptionPayments`), flaga alertu po odświeżeniu strony i nowy cykl (`useLowBalanceAlert.test.tsx`) oraz puste stany zakładek (`pages/*.test.tsx`).
+- **Wdrożenie na Vercel:** `vercel.json` kieruje każdy adres na `index.html`, więc odświeżenie np. `/subscriptions` działa (routing po stronie klienta). Nieznany adres pokazuje stronę „Nie znaleziono strony”.
