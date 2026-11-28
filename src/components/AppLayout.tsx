@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "next-themes";
 import {
@@ -107,7 +107,16 @@ export default function AppLayout() {
           </Button>
         </header>
         <main className="flex-1 p-4 md:p-6">
-          <Outlet />
+          {/* Strony są ładowane na żądanie (App.tsx) — menu i nagłówek zostają na miejscu. */}
+          <Suspense
+            fallback={
+              <p role="status" className="text-sm text-muted-foreground">
+                Ładowanie…
+              </p>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

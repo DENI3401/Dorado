@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { StatStrip } from "@/components/ui/stat-strip";
 import { CalendarGrid } from "@/components/calendar/CalendarGrid";
 import { DayPaymentsDialog } from "@/components/calendar/DayPaymentsDialog";

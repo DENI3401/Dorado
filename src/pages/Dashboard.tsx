@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ChartColumn } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { StatStrip } from "@/components/ui/stat-strip";
 import { CashflowChart } from "@/components/dashboard/CashflowChart";
 import { CategoryBreakdownChart } from "@/components/dashboard/CategoryBreakdownChart";

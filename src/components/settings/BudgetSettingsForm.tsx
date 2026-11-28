@@ -1,14 +1,10 @@
-import { useId, useMemo, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, inputClass } from "@/components/ui/field";
 import { checkLowBalance, isBelowThreshold } from "@/features/alerts";
-import {
-  getCycleBalance,
-  getCycleRange,
-  getOpeningBalance,
-} from "@/features/budget-cycle";
+import { getCycleBalance, getCycleRange } from "@/features/budget-cycle";
 import { useToday } from "@/features/dashboard";
 import {
   SETTINGS_DESCRIPTIONS,
@@ -66,10 +62,11 @@ export function BudgetSettingsForm() {
   } = form;
 
   // Podgląd liczymy z wartości formularza, a nie ze store — użytkownik widzi skutek przed zapisem.
+  // Bez useMemo: obliczenia są tanie, a ręczna memoizacja z `draft` (wartości z useWatch) blokowała
+  // optymalizację React Compiler (reguła react/preserve-manual-memoization).
   const previewDay = draft.cycleStartDay ?? saved.cycleStartDay;
-  const cycle = useMemo(() => getCycleRange(today, previewDay), [today, previewDay]);
-  const opening = useMemo(() => getOpeningBalance(transactions, cycle.start), [transactions, cycle]);
-  const cycleBalance = useMemo(() => getCycleBalance(transactions, cycle), [transactions, cycle]);
+  const cycle = getCycleRange(today, previewDay);
+  const cycleBalance = getCycleBalance(transactions, cycle);
 
   const threshold = draft.lowBalanceThreshold;
   const isBelow = threshold !== null && isBelowThreshold(cycleBalance.balance, threshold);
@@ -100,7 +97,7 @@ export function BudgetSettingsForm() {
             </select>
           </Field>
           <LivePreview>
-            <p className="tabular-nums">{currentCycleMessage(cycle, opening)}</p>
+            <p className="tabular-nums">{currentCycleMessage(cycle, cycleBalance.opening)}</p>
           </LivePreview>
         </SettingsSection>
 
