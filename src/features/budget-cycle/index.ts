@@ -6,5 +6,6 @@ export {
   getOpeningBalance,
   getPreviousCycleRange,
   normalizeStartDay,
+  shiftCycleRange,
   type CycleBalance,
 } from "./cycle";

@@ -51,7 +51,7 @@ Projekt jest realizowany w ramach przedmiotu "Programowanie Front-end".
 
 ### 3.5. Analityka, bilans i prognozowanie
 
-- **Pulpit główny (Dashboard):** Podsumowanie finansowe, wykresy analityczne (Recharts) oraz dynamiczny wskaźnik **Safe-to-Spend**.
+- **Pulpit główny (Dashboard):** Podsumowanie finansowe, wykresy analityczne (Recharts) oraz dynamiczny wskaźnik **Safe-to-Spend**. Przełącznik cykli (wstecz / naprzód, także przez przełom roku, powrót przyciskiem „Bieżący cykl”) zmienia dane całej strony: dla minionych cykli zamiast Safe-to-Spend jest podsumowanie (przychody, wydatki, różnica), dla przyszłych — tylko zaplanowane płatności subskrypcji, bez prognoz.
 
 ---
 
@@ -105,7 +105,7 @@ Projekt jest realizowany w ramach przedmiotu "Programowanie Front-end".
 | Denys Kononchuk (58843) | [@DENI3401](https://github.com/DENI3401) | Team Lead / React Architect | F0 Inicjalizacja i makieta bazowa, bazowy Toaster i dialogi Shadcn (F7), tunel do testów na telefonach (F17), przegląd i scalanie PR; F2 Cykl budżetowy, rollover i store ustawień, F3 Alert niskiego salda | — |
 | Illia Isaiev (58835) | [@SKAYT950](https://github.com/SKAYT950) | UI/UX Lead | UI dla F4, F8, F10, F11; F5 Kalendarz płatności; F7 Toast, Undo i modale; synchronizacja płatności subskrypcji z transakcjami (F4), F17 Responsywność, F6 Ustawienia | — |
 | Mykola Safiiuk (56103) | [@sksooper](https://github.com/sksooper) | Module Lead: Logika danych (Transactions, Categories, Subscriptions) | F1 Warstwa danych i store; logika i schematy Zod dla F4, F8, F10, F11; konfiguracja Vitest; F9 Wynagrodzenie stałe, F16 Testy Vitest | — |
-| Roman Melnyk (56175) | [@Roman767409](https://github.com/Roman767409) | Module Lead: Analytics & Charts | F12 Dashboard i wykresy, F13 Safe-to-Spend, F14 Eksport i import JSON, F15 Seed demo (dane testowe) | — |
+| Roman Melnyk (56175) | [@Roman767409](https://github.com/Roman767409) | Module Lead: Analytics & Charts | F12 Dashboard i wykresy, F13 Safe-to-Spend, F14 Eksport i import JSON, F15 Seed demo (dane testowe), przełącznik cykli na Dashboardzie | — |
 
 ### Mapa funkcji
 

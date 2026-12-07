@@ -29,12 +29,12 @@ const COPY: Record<TransactionType, { title: string; listLabel: string; empty: s
   expense: {
     title: "Wydatki wg kategorii",
     listLabel: "Udział kategorii w wydatkach",
-    empty: "Brak wydatków w tym cyklu.",
+    empty: "Brak danych za ten okres",
   },
   income: {
     title: "Przychody wg kategorii",
     listLabel: "Udział kategorii w przychodach",
-    empty: "Brak przychodów w tym cyklu.",
+    empty: "Brak danych za ten okres",
   },
 };
 
