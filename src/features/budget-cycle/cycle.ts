@@ -63,6 +63,22 @@ export function getCycleRange(todayIso: string, startDay: number): DateRange {
   };
 }
 
+/**
+ * Cykl przesunięty o `delta` cykli względem `range` (ujemne — wstecz, dodatnie — naprzód),
+ * także przez przełom roku. `range` musi być cyklem dla tego samego dnia startu
+ * (np. wynikiem getCycleRange) — jego początek wyznacza miesiąc, od którego liczymy.
+ */
+export function shiftCycleRange(range: DateRange, startDay: number, delta: number): DateRange {
+  const day = normalizeStartDay(startDay);
+  const { y, m } = parseIso(range.start);
+  const first = shiftMonth(y, m, Math.trunc(delta));
+  const next = shiftMonth(first.y, first.m, 1);
+  return {
+    start: cycleStartIn(first.y, first.m, day),
+    end: addDaysIso(cycleStartIn(next.y, next.m, day), -1),
+  };
+}
+
 /** Cykl bezpośrednio poprzedzający `range` (np. do porównań na Dashboardzie). */
 export function getPreviousCycleRange(range: DateRange, startDay: number): DateRange {
   return getCycleRange(addDaysIso(range.start, -1), startDay);

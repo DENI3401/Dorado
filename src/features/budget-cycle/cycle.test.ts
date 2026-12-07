@@ -7,6 +7,7 @@ import {
   getOpeningBalance,
   getPreviousCycleRange,
   normalizeStartDay,
+  shiftCycleRange,
 } from "./cycle";
 
 let seq = 0;
@@ -195,5 +196,52 @@ describe("getCycleBalance", () => {
 
   it("brak transakcji = same zera", () => {
     expect(getCycleBalance([], NOV)).toEqual({ opening: 0, income: 0, expense: 0, balance: 0 });
+  });
+});
+
+describe("shiftCycleRange", () => {
+  it("przełom roku: grudzień → styczeń i styczeń → grudzień", () => {
+    const dec = getCycleRange("2026-12-07", 1);
+    expect(shiftCycleRange(dec, 1, 1)).toEqual({ start: "2027-01-01", end: "2027-01-31" });
+    const jan = getCycleRange("2027-01-15", 1);
+    expect(shiftCycleRange(jan, 1, -1)).toEqual({ start: "2026-12-01", end: "2026-12-31" });
+    expect(shiftCycleRange(dec, 1, -12)).toEqual({ start: "2025-12-01", end: "2025-12-31" });
+  });
+
+  it("przełom roku przy cyklu od 15.", () => {
+    const cycle = getCycleRange("2026-12-20", 15);
+    expect(shiftCycleRange(cycle, 15, 1)).toEqual({ start: "2027-01-15", end: "2027-02-14" });
+    expect(shiftCycleRange(cycle, 15, -12)).toEqual({ start: "2025-12-15", end: "2026-01-14" });
+  });
+
+  it("luty: 28 dni, 29 w roku przestępnym; dzień startu 31. przycięty do końca lutego", () => {
+    const dec = getCycleRange("2026-12-07", 1);
+    expect(shiftCycleRange(dec, 1, 2)).toEqual({ start: "2027-02-01", end: "2027-02-28" });
+    expect(shiftCycleRange(dec, 1, 14)).toEqual({ start: "2028-02-01", end: "2028-02-29" });
+
+    const jan31 = getCycleRange("2027-01-31", 31);
+    expect(shiftCycleRange(jan31, 31, 1)).toEqual({ start: "2027-02-28", end: "2027-03-30" });
+    // Po lutym dzień startu wraca do 31., a nie zostaje na 28.
+    expect(shiftCycleRange(jan31, 31, 2)).toEqual({ start: "2027-03-31", end: "2027-04-29" });
+  });
+
+  it("przesunięcie zgadza się z cyklem liczonym od daty i wraca do punktu wyjścia", () => {
+    for (const startDay of [1, 15, 29, 31]) {
+      const base = getCycleRange("2026-12-07", startDay);
+      for (let delta = -26; delta <= 26; delta += 1) {
+        const shifted = shiftCycleRange(base, startDay, delta);
+        expect(getCycleRange(shifted.start, startDay)).toEqual(shifted);
+        expect(shiftCycleRange(shifted, startDay, -delta)).toEqual(base);
+      }
+    }
+  });
+
+  it("sąsiednie cykle stykają się bez luk", () => {
+    const base = getCycleRange("2026-12-07", 30);
+    for (let delta = -13; delta <= 13; delta += 1) {
+      const a = shiftCycleRange(base, 30, delta);
+      const b = shiftCycleRange(base, 30, delta + 1);
+      expect(addDaysIso(a.end, 1)).toBe(b.start);
+    }
   });
 });
