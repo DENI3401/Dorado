@@ -39,7 +39,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   useTransactionsStore.setState({ transactions: [] });
   useSettingsStore.getState().resetSettings();
-  useAlertStore.setState({ lowBalanceAlertTriggered: false, alertCycleStart: null });
+  useAlertStore.setState({ lowBalanceAlertTriggered: false, alertCycleStart: null, history: [] });
 });
 
 describe("checkLowBalance", () => {
@@ -129,6 +129,47 @@ describe("checkLowBalance", () => {
       id: "low-balance",
       duration: 10_000,
     });
+  });
+});
+
+describe("historia ostrzeżeń", () => {
+  it("pokazany alert trafia do historii jako nieprzeczytany (saldo, próg, początek cyklu)", () => {
+    seedLowBalance();
+    checkLowBalance({ today: TODAY });
+
+    const { history } = useAlertStore.getState();
+    expect(history).toHaveLength(1);
+    expect(history[0]).toMatchObject({
+      cycleStart: "2026-11-01",
+      balance: 300,
+      threshold: 500,
+      read: false,
+    });
+  });
+
+  it("brak alertu = brak wpisu w historii", () => {
+    useTransactionsStore.setState({ transactions: [income({ amount: 5000, date: "2026-11-02" })] });
+    checkLowBalance({ today: TODAY });
+    expect(useAlertStore.getState().history).toHaveLength(0);
+  });
+
+  it("powtórne sprawdzenie w tym samym cyklu nie dubluje wpisu", () => {
+    seedLowBalance();
+    checkLowBalance({ today: TODAY });
+    checkLowBalance({ today: TODAY });
+    expect(useAlertStore.getState().history).toHaveLength(1);
+  });
+
+  it("alert wymuszony po zmianie progu też jest zapisany, z nowym progiem", () => {
+    seedLowBalance();
+    checkLowBalance({ today: TODAY });
+    useSettingsStore.getState().updateSettings({ lowBalanceThreshold: 900 });
+    checkLowBalance({ today: TODAY, force: true });
+
+    const { history } = useAlertStore.getState();
+    expect(history).toHaveLength(2);
+    expect(history[0].threshold).toBe(900);
+    expect(history[1].threshold).toBe(500);
   });
 });
 

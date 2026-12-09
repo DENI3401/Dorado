@@ -60,7 +60,11 @@ beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
   useSettingsStore.getState().resetSettings(); // cykl od 1., próg 500 zł
-  useAlertStore.setState({ lowBalanceAlertTriggered: false, alertCycleStart: null });
+  useAlertStore.setState({
+    lowBalanceAlertTriggered: false,
+    alertCycleStart: null,
+    history: [],
+  });
   useTransactionsStore.setState({ transactions: [oldIncome, oldExpense] });
   Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
 });
@@ -175,14 +179,26 @@ describe("useLowBalanceAlert — flaga w localStorage (README 4.3.3)", () => {
     const first = renderHook(() => useLowBalanceAlert());
     expect(toast.warning).toHaveBeenCalledTimes(1);
     const saved = localStorage.getItem("dorado-alerts");
-    expect(JSON.parse(saved ?? "{}").state).toEqual({
+    const parsedState = JSON.parse(saved ?? "{}").state;
+    expect(parsedState).toMatchObject({
       lowBalanceAlertTriggered: true,
       alertCycleStart: "2026-11-01",
+    });
+    expect(parsedState.history).toHaveLength(1);
+    expect(parsedState.history[0]).toMatchObject({
+      balance: 300,
+      threshold: 500,
+      cycleStart: "2026-11-01",
+      read: false,
     });
     first.unmount();
 
     // „Odświeżenie”: pamięć wraca do wartości domyślnych, a stan wczytuje się z localStorage.
-    useAlertStore.setState({ lowBalanceAlertTriggered: false, alertCycleStart: null });
+    useAlertStore.setState({
+      lowBalanceAlertTriggered: false,
+      alertCycleStart: null,
+      history: [],
+    });
     localStorage.setItem("dorado-alerts", saved!);
     await act(() => useAlertStore.persist.rehydrate());
 

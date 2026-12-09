@@ -40,5 +40,11 @@ export function checkLowBalance(options: CheckLowBalanceOptions = {}): boolean {
   // Stałe id: sonner nie pokaże dwóch takich samych toastów naraz (np. podwójny efekt w StrictMode).
   toast.warning(lowBalanceMessage(expense, balance), { id: "low-balance", duration: 10_000 });
   useAlertStore.getState().markLowBalanceTriggered(cycle.start);
+  // Każdy pokazany alert trafia do historii (dzwonek w menu), także ten wymuszony po zmianie progu.
+  useAlertStore.getState().addAlertEntry({
+    cycleStart: cycle.start,
+    balance,
+    threshold: lowBalanceThreshold,
+  });
   return true;
 }

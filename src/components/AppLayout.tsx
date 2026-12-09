@@ -6,11 +6,13 @@ import {
   Receipt,
   Repeat,
   CalendarDays,
+  History,
   Settings,
   Moon,
   Sun,
   Menu,
 } from "lucide-react";
+import { NotificationBell } from "@/components/alerts/NotificationBell";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -28,6 +30,7 @@ const links = [
   { to: "/transactions", label: "Transakcje", icon: Receipt },
   { to: "/subscriptions", label: "Subskrypcje", icon: Repeat },
   { to: "/calendar", label: "Kalendarz płatności", icon: CalendarDays },
+  { to: "/cycles", label: "Cykle", icon: History },
   { to: "/settings", label: "Ustawienia", icon: Settings },
 ];
 
@@ -96,15 +99,17 @@ export default function AppLayout() {
           >
             <Menu size={20} />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="ml-auto"
-            onClick={() => setTheme(dark ? "light" : "dark")}
-            aria-label="Zmień motyw"
-          >
-            {dark ? <Sun size={20} /> : <Moon size={20} />}
-          </Button>
+          <div className="ml-auto flex items-center gap-1">
+            <NotificationBell />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(dark ? "light" : "dark")}
+              aria-label="Zmień motyw"
+            >
+              {dark ? <Sun size={20} /> : <Moon size={20} />}
+            </Button>
+          </div>
         </header>
         <main className="flex-1 p-4 md:p-6">
           {/* Strony są ładowane na żądanie (App.tsx) — menu i nagłówek zostają na miejscu. */}
